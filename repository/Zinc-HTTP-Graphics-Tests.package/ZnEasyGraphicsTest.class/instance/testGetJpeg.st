@@ -3,7 +3,7 @@ testGetJpeg
 
 	| bytes |
 	bytes := ByteArray streamContents: [ :stream |
-		         JPEGReadWriter putForm: (Form extent: 4 @ 4 depth: 8) onStream: stream ].
+		         self jpegReadWriter putForm: (Form extent: 4 @ 4 depth: 8) onStream: stream ].
 	self withServerDo: [ :server |
 		| result |
 		server onRequestRespond: [ :request |
