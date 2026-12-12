@@ -1,6 +1,13 @@
 testing
 testGetJpeg
-	| url result |
-	url := 'http://stfx.eu/sun-fire-x2100.jpg'.
-	result := ZnEasy getJpeg: url.
-	self assert: result isForm
+
+	| bytes |
+	bytes := ByteArray streamContents: [ :stream |
+		         JPEGReadWriter putForm: (Form extent: 4 @ 4 depth: 8) onStream: stream ].
+	self withServerDo: [ :server |
+		| result |
+		server onRequestRespond: [ :request |
+			ZnResponse ok: (ZnEntity with: bytes type: ZnMimeType imageJpeg) ].
+		result := ZnEasy getJpeg: server localUrl.
+		self assert: result isForm.
+		self assert: result extent equals: 4 @ 4 ]
